@@ -1,0 +1,37 @@
+﻿[
+    {
+        "name": "Rahul Patel",
+        "score": 2400,
+        "lines": 18,
+        "level": 2,
+        "date": "2026-12-15"
+    },
+    {
+        "name": "Aarav Sharma",
+        "score": 1850,
+        "lines": 14,
+        "level": 2,
+        "date": "2026-12-15"
+    },
+    {
+        "name": "Priya Verma",
+        "score": 1420,
+        "lines": 11,
+        "level": 2,
+        "date": "2026-12-15"
+    },
+    {
+        "name": "Karan Joshi",
+        "score": 980,
+        "lines": 8,
+        "level": 1,
+        "date": "2026-12-14"
+    },
+    {
+        "name": "Ananya Gupta",
+        "score": 650,
+        "lines": 5,
+        "level": 1,
+        "date": "2026-12-14"
+    }
+]
