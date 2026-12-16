@@ -26,7 +26,7 @@ if (file_exists($scoresFile)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tetris — IWT Assignment 2</title>
+    <title>Tetris</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1120'/%3E%3Cpath d='M6 9h20v6h-7v10h-6V15H6z' fill='%2338bdf8'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -35,7 +35,6 @@ if (file_exists($scoresFile)) {
         <header class="top-bar">
             <div class="brand">
                 <h1>TETRIS</h1>
-                <p class="subtitle">IWT Assignment 2 &bull; Rahul Patel (0818CS241258)</p>
             </div>
             <div class="top-actions">
                 <button id="btn-start" type="button" class="btn btn-primary">Start</button>
