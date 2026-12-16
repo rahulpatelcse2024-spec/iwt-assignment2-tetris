@@ -27,6 +27,7 @@ if (file_exists($scoresFile)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tetris — IWT Assignment 2</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1120'/%3E%3Cpath d='M6 9h20v6h-7v10h-6V15H6z' fill='%2338bdf8'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -108,7 +109,7 @@ if (file_exists($scoresFile)) {
                 <div class="card info-card">
                     <h3>How to Play</h3>
                     <ul class="key-list">
-                        <li><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>A</kbd> <kbd>D</kbd></span><span>Move Left / Right</span></li>
+                        <li><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>A</kbd> <kbd>D</kbd></span><span>Move</span></li>
                         <li><span><kbd>&uarr;</kbd> / <kbd>W</kbd></span><span>Rotate 90&deg;</span></li>
                         <li><span><kbd>&darr;</kbd> / <kbd>S</kbd></span><span>Soft Drop (+1 pt)</span></li>
                         <li><span><kbd>Space</kbd></span><span>Hard Drop (+2/row)</span></li>
