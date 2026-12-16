@@ -397,7 +397,7 @@ function startGame() {
     lines = 0;
     level = 1;
     dropCounter = 0;
-    lastTime = 0;
+    lastTime = performance.now();
     isRunning = true;
     isPaused = false;
     isGameOver = false;

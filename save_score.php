@@ -11,6 +11,19 @@ header('Content-Type: application/json; charset=utf-8');
 $scoresFile = __DIR__ . DIRECTORY_SEPARATOR . 'scores.json';
 
 /**
+ * Decode JSON string safely after stripping any UTF-8 BOM.
+ */
+function decodeScoresJson(string $raw): array
+{
+    $cleaned = ltrim($raw, "\xEF\xBB\xBF");
+    if (trim($cleaned) === '') {
+        return [];
+    }
+    $decoded = json_decode($cleaned, true);
+    return is_array($decoded) ? $decoded : [];
+}
+
+/**
  * Safely read and decode the JSON leaderboard file.
  */
 function loadScores(string $filePath): array
@@ -23,13 +36,8 @@ function loadScores(string $filePath): array
     if ($content === false) {
         return [];
     }
-    $content = ltrim($content, "\xEF\xBB\xBF");
-    if (trim($content) === '') {
-        return [];
-    }
 
-    $decoded = json_decode($content, true);
-    return is_array($decoded) ? $decoded : [];
+    return decodeScoresJson($content);
 }
 
 /**
@@ -124,13 +132,7 @@ if (!flock($fp, LOCK_EX)) {
 }
 
 $existingContent = stream_get_contents($fp);
-$scores = [];
-if ($existingContent !== false && trim($existingContent) !== '') {
-    $decoded = json_decode($existingContent, true);
-    if (is_array($decoded)) {
-        $scores = $decoded;
-    }
-}
+$scores = $existingContent !== false ? decodeScoresJson($existingContent) : [];
 
 $scores[] = [
     'name' => $cleanName,
