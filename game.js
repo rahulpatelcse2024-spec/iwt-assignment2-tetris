@@ -1,7 +1,7 @@
 /**
  * game.js
  * Vanilla JavaScript Tetris Engine + PHP Leaderboard Integration.
- * Uses HTML5 Canvas for rendering and Fetch API to submit scores to save_score.php.
+ * Uses HTML5 Canvas for rendering and Fetch API to submit authenticated scores to save_score.php.
  */
 
 const COLS = 10;
@@ -59,6 +59,9 @@ const COLORS = {
 };
 
 // DOM Elements
+const isLoggedIn = document.body.dataset.loggedIn === '1';
+const sessionUsername = document.body.dataset.username || '';
+
 const boardCanvas = document.getElementById('board');
 const ctx = boardCanvas.getContext('2d');
 const nextCanvas = document.getElementById('next-canvas');
@@ -74,9 +77,9 @@ const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayStartBtn = document.getElementById('overlay-start-btn');
 
 const scoreForm = document.getElementById('score-form');
-const playerNameInput = document.getElementById('player-name');
 const saveScoreBtn = document.getElementById('save-score-btn');
 const saveStatusEl = document.getElementById('save-status');
+const guestSavePrompt = document.getElementById('guest-save-prompt');
 const leaderboardBody = document.getElementById('leaderboard-body');
 
 const btnStart = document.getElementById('btn-start');
@@ -367,19 +370,24 @@ function update(time = 0) {
     animationId = requestAnimationFrame(update);
 }
 
-function showOverlay(title, subtitle, buttonText, showForm = false) {
+function showOverlay(title, subtitle, buttonText, isOver = false) {
     overlayTitle.textContent = title;
     overlaySubtitle.textContent = subtitle;
     overlayStartBtn.textContent = buttonText;
     overlay.classList.remove('hidden');
 
-    if (showForm) {
+    if (isOver && isLoggedIn) {
         scoreForm.classList.remove('hidden');
+        guestSavePrompt.classList.add('hidden');
         saveStatusEl.textContent = '';
         saveStatusEl.classList.remove('error');
         saveScoreBtn.disabled = false;
+    } else if (isOver && !isLoggedIn) {
+        scoreForm.classList.add('hidden');
+        guestSavePrompt.classList.remove('hidden');
     } else {
         scoreForm.classList.add('hidden');
+        guestSavePrompt.classList.add('hidden');
     }
 }
 
@@ -496,10 +504,7 @@ function renderLeaderboard(scores, highlightName = '') {
 
 async function submitScore(event) {
     event.preventDefault();
-    const playerName = playerNameInput.value.trim();
-    if (!playerName) {
-        saveStatusEl.textContent = 'Please enter your name first.';
-        saveStatusEl.classList.add('error');
+    if (!isLoggedIn) {
         return;
     }
 
@@ -512,7 +517,6 @@ async function submitScore(event) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                name: playerName,
                 score,
                 lines,
                 level
@@ -524,7 +528,7 @@ async function submitScore(event) {
             throw new Error(data.error || 'Failed to save score.');
         }
 
-        renderLeaderboard(data.scores, playerName);
+        renderLeaderboard(data.scores, sessionUsername);
         saveStatusEl.textContent = 'Score saved to Top 10 Leaderboard!';
     } catch (err) {
         saveStatusEl.textContent = err.message || 'Could not reach PHP server.';

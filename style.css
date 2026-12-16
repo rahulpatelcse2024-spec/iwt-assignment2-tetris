@@ -56,18 +56,34 @@ body {
     line-height: 1.1;
 }
 
-.subtitle {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 2px;
-}
-
 .top-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
 }
 
+.user-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--primary);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.guest-badge {
+    background: rgba(250, 204, 21, 0.12);
+    color: var(--gold);
+    border-color: rgba(250, 204, 21, 0.35);
+}
+
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     border: none;
     border-radius: 8px;
     padding: 9px 16px;
@@ -117,6 +133,160 @@ body {
 .btn-large {
     padding: 11px 24px;
     font-size: 1rem;
+}
+
+/* Auth / Login Page */
+.auth-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.auth-header {
+    text-align: center;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    letter-spacing: 0.16em;
+    color: var(--primary);
+}
+
+.auth-header p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+}
+
+.auth-tab {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: #1e293b;
+    color: var(--primary);
+}
+
+.auth-error {
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form.hidden {
+    display: none;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field-group label {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.field-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0b1120;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.field-group input:focus {
+    outline: 2px solid var(--primary);
+    border-color: transparent;
+}
+
+.demo-hint {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.demo-hint code {
+    color: var(--primary);
+    background: #0b1120;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--panel-border);
+}
+
+.guest-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guest-btn {
+    width: 100%;
+}
+
+.guest-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
 }
 
 /* Main 3-column layout */
@@ -200,30 +370,14 @@ body {
     display: none;
 }
 
-.score-form label {
-    font-size: 0.82rem;
-    color: var(--muted);
+.saving-as,
+.guest-prompt-text {
+    font-size: 0.84rem;
+    color: #cbd5e1;
 }
 
-.form-row {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.score-form input {
-    width: 100%;
-    padding: 8px 10px;
-    border-radius: 7px;
-    border: 1px solid #475569;
-    background: #0f172a;
-    color: var(--text);
-    font-size: 0.92rem;
-}
-
-.score-form input:focus {
-    outline: 2px solid var(--primary);
-    border-color: transparent;
+.saving-as strong {
+    color: var(--primary);
 }
 
 .save-status {

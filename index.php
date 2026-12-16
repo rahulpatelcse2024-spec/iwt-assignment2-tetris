@@ -2,8 +2,19 @@
 /**
  * index.php
  * Main HTML5 + PHP entry page for the Tetris web game.
+ * Requires either an authenticated user ($_SESSION['user']) or Guest Mode ($_SESSION['guest']).
  * Server-side PHP reads scores.json to render the initial Top 10 Leaderboard.
  */
+
+session_start();
+
+if (empty($_SESSION['user']) && empty($_SESSION['guest'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$loggedInUser = !empty($_SESSION['user']) ? (string)$_SESSION['user'] : null;
+$isLoggedIn = $loggedInUser !== null;
 
 $scoresFile = __DIR__ . DIRECTORY_SEPARATOR . 'scores.json';
 $topScores = [];
@@ -30,13 +41,20 @@ if (file_exists($scoresFile)) {
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1120'/%3E%3Cpath d='M6 9h20v6h-7v10h-6V15H6z' fill='%2338bdf8'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-logged-in="<?= $isLoggedIn ? '1' : '0' ?>" data-username="<?= htmlspecialchars($loggedInUser ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <div class="page-wrapper">
         <header class="top-bar">
             <div class="brand">
                 <h1>TETRIS</h1>
             </div>
             <div class="top-actions">
+                <?php if ($isLoggedIn): ?>
+                    <span id="user-badge" class="user-badge">@<?= htmlspecialchars($loggedInUser, ENT_QUOTES, 'UTF-8') ?></span>
+                    <a id="auth-link" href="logout.php" class="btn btn-secondary">Logout</a>
+                <?php else: ?>
+                    <span id="user-badge" class="user-badge guest-badge">Guest Mode</span>
+                    <a id="auth-link" href="login.php" class="btn btn-accent">Login</a>
+                <?php endif; ?>
                 <button id="btn-start" type="button" class="btn btn-primary">Start</button>
                 <button id="btn-pause" type="button" class="btn btn-secondary" disabled>Pause</button>
                 <button id="btn-restart" type="button" class="btn btn-secondary" disabled>Restart</button>
@@ -55,19 +73,17 @@ if (file_exists($scoresFile)) {
                             <p id="overlay-subtitle">Stack falling Tetrominoes, complete horizontal lines, and beat the Top 10 score!</p>
 
                             <form id="score-form" class="score-form hidden">
-                                <label for="player-name">Enter Your Name to Save Score:</label>
-                                <div class="form-row">
-                                    <input
-                                        id="player-name"
-                                        type="text"
-                                        maxlength="20"
-                                        placeholder="e.g. Rahul Patel"
-                                        required
-                                    >
-                                    <button id="save-score-btn" type="submit" class="btn btn-accent">Save Score</button>
-                                </div>
+                                <p class="saving-as">
+                                    Save score as <strong>@<?= htmlspecialchars($loggedInUser ?? 'player', ENT_QUOTES, 'UTF-8') ?></strong>
+                                </p>
+                                <button id="save-score-btn" type="submit" class="btn btn-accent">Save Score</button>
                                 <p id="save-status" class="save-status" aria-live="polite"></p>
                             </form>
+
+                            <div id="guest-save-prompt" class="score-form hidden">
+                                <p class="guest-prompt-text">Guest scores are not saved. Sign in to record your score!</p>
+                                <a id="guest-login-link" href="login.php" class="btn btn-accent">Login to Save Score</a>
+                            </div>
 
                             <button id="overlay-start-btn" type="button" class="btn btn-primary btn-large">Start Game</button>
                         </div>
