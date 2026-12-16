@@ -20,7 +20,11 @@ function loadScores(string $filePath): array
     }
 
     $content = @file_get_contents($filePath);
-    if ($content === false || trim($content) === '') {
+    if ($content === false) {
+        return [];
+    }
+    $content = ltrim($content, "\xEF\xBB\xBF");
+    if (trim($content) === '') {
         return [];
     }
 
