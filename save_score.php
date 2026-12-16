@@ -3,9 +3,11 @@
  * save_score.php
  * Simple PHP JSON API for the Tetris Top 10 Leaderboard.
  * - GET:  Returns the current Top 10 scores from scores.json.
- * - POST: Validates and saves a new player score, then returns updated Top 10.
+ * - POST: Requires an authenticated PHP session ($_SESSION['user']),
+ *         validates score data, saves under the logged-in username, and returns Top 10.
  */
 
+session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 $scoresFile = __DIR__ . DIRECTORY_SEPARATOR . 'scores.json';
@@ -75,6 +77,16 @@ if ($method !== 'POST') {
     exit;
 }
 
+// Enforce authentication: guests cannot save scores
+if (empty($_SESSION['user'])) {
+    http_response_code(401);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'Please login to save your score.',
+    ]);
+    exit;
+}
+
 $rawBody = file_get_contents('php://input');
 $data = json_decode($rawBody ?: '', true);
 
@@ -100,15 +112,8 @@ if ($score < 0 || $score > 9999999 || $lines < 0 || $level < 1) {
     exit;
 }
 
-// Sanitize player name: remove HTML tags, collapse whitespace, max 20 chars
-$rawName = strip_tags((string)($data['name'] ?? ''));
-$cleanName = trim((string)preg_replace('/\s+/', ' ', $rawName));
-if ($cleanName === '') {
-    $cleanName = 'Player';
-}
-$cleanName = function_exists('mb_substr')
-    ? mb_substr($cleanName, 0, 20, 'UTF-8')
-    : substr($cleanName, 0, 20);
+// Use verified session username directly
+$cleanName = (string)$_SESSION['user'];
 
 $fp = @fopen($scoresFile, 'c+');
 if ($fp === false) {
