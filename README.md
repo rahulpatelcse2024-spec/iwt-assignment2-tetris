@@ -15,7 +15,7 @@ php -S localhost:8000
 ```
 
 Then open **http://localhost:8000/login.php** in your browser.  
-- **Demo Login:** `rahul` / `rahul123` (or create a new account via **Create Account**, or click **Play as Guest**).
+- Sign in with an existing account, create a new account via **Create Account**, or click **Play as Guest**.
 
 ---
 

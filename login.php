@@ -165,7 +165,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input id="login-password" name="password" type="password" placeholder="Enter password" required>
                 </div>
                 <button type="submit" id="login-submit-btn" class="btn btn-primary btn-large">Sign In &amp; Play</button>
-                <p class="demo-hint">Demo account: <code>rahul</code> / <code>rahul123</code></p>
             </form>
 
             <form id="register-form" class="auth-form <?= $activeTab === 'register' ? '' : 'hidden' ?>" method="post" action="login.php">
